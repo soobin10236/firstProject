@@ -1,0 +1,23 @@
+# Project-specific cache and build artifacts
+.gradle/
+build/
+bin/
+out/
+.sts4-cache/
+
+# IDE files
+.idea/
+*.iws
+*.iml
+*.ipr
+.vscode/
+.apt_generated
+.classpath
+.factorypath
+.project
+.settings
+.springBeans
+
+# Logs and system artifacts
+*.log
+.DS_Store

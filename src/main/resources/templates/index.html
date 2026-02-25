@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>서울 맛집 추천</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>🏙️ 서울 맛집 추천 시스템</h1>
+        <p>추천받고 싶은 '구'를 모두 선택해주세요</p>
+        
+        <div th:if="${errorMessage}" class="error-banner" style="background-color: #ffebee; color: #c62828; padding: 10px; border-radius: 4px; margin-bottom: 20px; text-align: center;">
+            <p th:text="${errorMessage}"></p>
+        </div>
+
+        <form action="/recommend" method="get" class="search-form">
+            <div class="section-container">
+                <h3>🏙️ 지역 선택</h3>
+                <div class="checkbox-container">
+                    <div class="checkbox-group">
+                        <label th:each="gu : ${gus}" class="checkbox-item">
+                            <input type="checkbox" name="selectedGus" th:value="${gu}">
+                            <span class="checkbox-label" th:text="${gu}">강남구</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-container">
+                <h3>🍽️ 음식 종류 선택 (선택 사항)</h3>
+                <div class="checkbox-group inline">
+                    <label th:each="cat : ${categories}" class="checkbox-item">
+                        <input type="checkbox" name="selectedCategories" th:value="${cat}">
+                        <span class="checkbox-label" th:text="${cat}">한식</span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="button-group" style="display: flex; gap: 10px; margin-top: 20px;">
+                <button type="submit" class="btn-submit" style="flex: 2;">맛집 찾기</button>
+                <a href="/random" class="btn-random" style="flex: 1; display: inline-block; padding: 12px; background-color: #ff9800; color: white; text-decoration: none; border-radius: 4px; text-align: center; font-weight: bold;">🎲 랜덤 추천</a>
+            </div>
+        </form>
+    </div>
+</body>
+</html>

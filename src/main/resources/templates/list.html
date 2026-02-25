@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>추천 결과</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="container list-container">
+        <h1>🍽️ 맛집 추천 결과</h1>
+        <div class="selected-info">
+            <p>📍 선택된 지역: <span th:text="${#strings.listJoin(selectedGus, ', ')}"></span></p>
+            <p th:if="${selectedCategories != null && !selectedCategories.isEmpty()}">
+                🍴 선택된 카테고리: <span th:text="${#strings.listJoin(selectedCategories, ', ')}"></span>
+            </p>
+        </div>
+        
+        <div th:each="entry : ${recommendations}" class="category-section">
+            <h2 class="category-title" th:text="${entry.key}">카테고리</h2>
+            <div class="restaurant-grid">
+                <div th:each="rest : ${entry.value}" class="restaurant-card">
+                    <div class="card-header">
+                        <span class="gu-tag" th:text="${rest.gu}">강남구</span>
+                        <span class="rating" th:text="'⭐ ' + ${rest.rating}">4.5</span>
+                    </div>
+                    <h3 th:text="${rest.name}">식당이름</h3>
+                    <p class="address" th:text="${rest.address}">주소</p>
+                    <div class="info-details">
+                        <p class="price">💰 <span th:text="${rest.priceRange}">가격대</span></p>
+                        <p class="hours">⏰ <span th:text="${rest.openingHours}">영업시간</span></p>
+                    </div>
+                    <p class="desc" th:text="${rest.description}">설명</p>
+                </div>
+            </div>
+        </div>
+        
+        <div th:if="${recommendations.isEmpty()}" class="no-result">
+            <p>선택하신 지역에 등록된 맛집이 아직 없습니다.</p>
+        </div>
+        
+        <a href="/" class="btn-back">다시 검색하기</a>
+    </div>
+</body>
+</html>
